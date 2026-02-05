@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content=".">
+    <meta name="keywords" content="HumanAnything, long video depth estimation, monocular depth estimation, open-world">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HumanAnything</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="./static/css/twentytwenty.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+    <link rel="icon" href="./img/logo.png">
+
+
+    <script src="./static/js/jquery-3.2.1.min.js"></script>
+    <script src="./static/js/jquery.event.move.js"></script>
+    <script src="./static/js/jquery.twentytwenty.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/fontawesome.all.min.js"></script>
+</head>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LKCDBW8851"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-LKCDBW8851');
+</script>
+
+
+<body>
+
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="navbar-menu">
+    </nav>
+
+    <section class="hero teaser">
+        <div class="hero-body">
+            <div class="container is-max-desktop has-text-centered">
+                <div class="columns is-centered">
+                    <div class="column has-text-centered">
+                        <h1 class="title is-1 publication-title has-text-centered">
+                            💁‍♂️HumanAnything: Spatially-Aligned Multi-Modal Video Diffusion for Human-Centric Generation
+
+                        </h1>
+                        <div class="is-size-5 publication-authors">
+                            Anonymous Authors
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- <section class="hero teaser">
+        <div class="container is-max-desktop">
+            <div class="hero-body">
+                <img id="teaser" width="100%" src="./static/images/teaser_video_v2.png" />
+            </div>
+        </div>
+    </section> -->
+
+    <section class="hero teaser">
+        <div class="container is-max-desktop">
+            <div class="hero-body">
+                <h4 class="subtitle has-text-centered">
+                    <div class="content has-text-justified">
+                        <p>
+                        <div style="text-align: center;">
+                            <b style="color: #0081FB;">HumanAnything</b> jointly generates RGB, depth, normal,
+                            segmentation, albedo, and roughness video given an image and driving keypoints as
+                            conditions.
+                        </div>
+
+                        </p>
+                    </div>
+                </h4>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="hero teaser">
+        <div class="hero-body">
+            <div class="container" style="text-align: center; ">
+                <!-- <h2 class="title is-3">Long Video Results</h2> -->
+                <div id="results-carousel-horizontal" class="carousel results-carousel">
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/teaser/teaser_2.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/teaser/teaser_3_5.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/teaser/teaser_1.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/teaser/teaser_3.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/teaser/teaser_4.mp4" type="video/mp4">
+                    </video>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        $(window).on('load', function () {
+            bulmaCarousel.attach('#results-carousel-horizontal', {
+                slidesToScroll: 1,
+                slidesToShow: 1,
+                loop: true,
+                autoplay: false,
+            });
+
+            bulmaCarousel.attach('#results-carousel-vertical', {
+                slidesToScroll: 1,
+                slidesToShow: 1,
+                loop: true,
+                autoplay: false,
+            });
+
+        });
+    </script>
+
+    <section class="hero is-light">
+        <div class="container is-max-desktop">
+            <div class="hero-body">
+                <h2 class="title is-3 has-text-centered">Interactive 4D Results: Unprojecting Generated Depths</h2>
+                <div class="content has-text-justified has-text-centered">
+                    <p style="max-width: 1500px; margin: 0 auto;">
+                        Given a single image and driving keypoints, our method can synthesize 4D point maps by unprojecting the generated depth maps. We demonstrate the results on various in-the-wild images as input.
+                    </p>
+                </div>
+                <!-- Add your visualization images/videos here -->
+                <div class="content has-text-centered" style="margin-top: 2rem;">
+                    <!-- Interactive Gallery -->
+                    <div style="border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; background: #fafafa;">
+
+                        <!-- Main Display Area -->
+                        <div id="gallery-display"
+                            style="min-height: 600px; border: 1px solid #ccc; border-radius: 8px; background: white; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center;">
+                            <iframe id="gallery-iframe" src="videos/pcls/pcl_0.html" width="100%" height="600"
+                                style="border: none; border-radius: 8px;">
+                                <p>Your browser does not support iframes. Please use a modern browser.</p>
+                            </iframe>
+                        </div>
+
+                        <!-- Thumbnail Gallery -->
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem;">
+
+                            <div class="gallery-item" onclick="loadDemo('videos/pcls/pcl_0.html')"
+                                style="cursor: pointer; text-align: center; padding: 0.5rem; border: 2px solid #ddd; border-radius: 8px; transition: all 0.3s ease; background: white;">
+                                <img src="videos/pcls/img_0.png" alt="Demo 1 Thumbnail"
+                                    style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                            </div>
+
+                            <div class="gallery-item" onclick="loadDemo('videos/pcls/pcl_2.html')"
+                                style="cursor: pointer; text-align: center; padding: 0.5rem; border: 2px solid #ddd; border-radius: 8px; transition: all 0.3s ease; background: white;">
+                                <img src="videos/pcls/img_2.png" alt="Demo 3 Thumbnail"
+                                    style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                            </div>
+
+                            <div class="gallery-item" onclick="loadDemo('videos/pcls/pcl_1.html')"
+                                style="cursor: pointer; text-align: center; padding: 0.5rem; border: 2px solid #ddd; border-radius: 8px; transition: all 0.3s ease; background: white;">
+                                <img src="videos/pcls/img_1.png" alt="Demo 2 Thumbnail"
+                                    style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                            </div>
+
+
+                            <!-- <div class="gallery-item" onclick="loadDemo('videos/pcls/pcl_3.html')"
+                                style="cursor: pointer; text-align: center; padding: 0.5rem; border: 2px solid #ddd; border-radius: 8px; transition: all 0.3s ease; background: white;">
+                                <img src="videos/pcls/img_3.png" alt="Demo 4 Thumbnail"
+                                    style="width: 100%; height: 120px; object-fit: cover; border-radius: 4px;">
+                            </div> -->
+
+                            <div class="gallery-item" onclick="loadDemo('videos/pcls/pcl_4.html')"
+                                style="cursor: pointer; text-align: center; padding: 0.5rem; border: 2px solid #ddd; border-radius: 8px; transition: all 0.3s ease; background: white;">
+                                <img src="videos/pcls/img_4.png" alt="Demo 4 Thumbnail"
+                                    style="width: 100%; height: 150px; object-fit: cover; border-radius: 4px;">
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- JavaScript for Gallery Interaction -->
+                <script>
+                    function loadDemo(htmlFile) {
+                        const iframe = document.getElementById('gallery-iframe');
+                        iframe.src = htmlFile;
+
+                        // Update active thumbnail styling
+                        const items = document.querySelectorAll('.gallery-item');
+                        items.forEach(item => {
+                            item.style.borderColor = '#ddd';
+                            item.style.transform = 'scale(1)';
+                        });
+
+                        // Highlight clicked thumbnail
+                        event.currentTarget.style.borderColor = '#3273dc';
+                        event.currentTarget.style.transform = 'scale(1.05)';
+                    }
+
+                    // Set initial active state
+                    window.addEventListener('load', function () {
+                        const firstItem = document.querySelector('.gallery-item');
+                        if (firstItem) {
+                            firstItem.style.borderColor = '#3273dc';
+                            firstItem.style.transform = 'scale(1.05)';
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="hero teaser is-small">
+        <div class="hero-body">
+            <div class="container" style="text-align: center; ">
+                <h2 class="title is-3">Application to Relighting</h2>
+                    <p style="max-width: 1200px; margin: 0 auto;">
+                        We demonstrate that the generated human-centric modalities can be readily applied to re-lighting renderer such as <a href="https://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/" style="font-weight: bold; color: #0081FB; text-decoration: underline;">DiffusionRenderer</a>
+                    </p>
+                <div style="margin-top: 2rem;">
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/relight_demo/stacked_relight.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="hero teaser is-light">
+        <div class="hero-body">
+            <div class="container" style="text-align: center; margin-top: 1rem;">
+                <h2 class="title is-3">Comparison with Estimators Applied to Our Generated RGB Videos</h2>
+                    <p style="max-width: 1200px; margin: 0 auto;">
+                        We evaluate our approach by running state-of-the-art estimation models directly on the RGB videos generated by HumanAnything. Across all modalities, our method produces substantially higher-fidelity human-centric outputs than existing video estimators, and delivers more temporally consistent predictions than specialized human-centric foundation models such as <a href="https://www.meta.com/emerging-tech/codec-avatars/sapiens/?utm_source=about.meta.com&utm_medium=redirect/" style="font-weight: bold; color: #0081FB; text-decoration: underline;">Sapiens</a>
+                    </p>
+                <div id="pc-carousel-horizontal" class="carousel results-carousel" style="margin-top: 2rem;">
+
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/normal_comparison/normal_1.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/normal_comparison/normal_0.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/normal_comparison/normal_3.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/normal_comparison/normal_2.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/normal_comparison/normal_4.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div id="pc-carousel-horizontal" class="carousel results-carousel">
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/depth_comparison/depth_0.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/depth_comparison/depth_1.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/depth_comparison/depth_2.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div id="pc-carousel-horizontal" class="carousel results-carousel">
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/seg_comparison/seg_1.mp4" type="video/mp4">
+                    </video>
+                    <video muted autoplay="autoplay" loop="loop" width="100%" preload controls>
+                        <source src="./videos/seg_comparison/seg_2.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        $(window).on('load', function () {
+            bulmaCarousel.attach('#pc-carousel-horizontal', {
+                slidesToScroll: 1,
+                slidesToShow: 1,
+                loop: true,
+                autoplay: false,
+            });
+
+            bulmaCarousel.attach('#pc-carousel-vertical', {
+                slidesToScroll: 1,
+                slidesToShow: 1,
+                loop: true,
+                autoplay: false,
+            });
+
+        });
+    </script>
+
+
+    <section class="hero teaser is-small">
+        <div class="hero-body">
+            <div class="container" style="text-align: center; ">
+                <h2 class="title is-3">
+                    Comparison to DiffusionRenderer <small style="font-style: italic; font-size: 0.7em;">(Inverse renderer)</small>
+                </h2>
+                    <p style="max-width: 900px; margin: 0 auto;">
+                        Given an ambiguity between human and objects, ours are more inclined toward human-centric reconstruction of intrinsics compared to inverse renderer of <a href="https://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/" style="font-weight: bold; color: #0081FB; text-decoration: underline;">DiffusionRenderer</a>,
+                        which naturally leads ours for human-centric relighting.
+                    </p>
+                    <div class="twentytwenty-container twentytwenty-container-bottom" style="margin-top: 2rem;">
+                        <div class="cmpcontent">
+                            <video muted autoplay="autoplay" loop="loop" width="100%">
+                                <source src="./videos/relight_demo/relight_diffusionrenderer.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="cmpcontent">
+                            <video muted autoplay="autoplay" loop="loop" width="100%">
+                                <source src="./videos/relight_demo/relight_ours.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        $(window).on('load', function () {
+            bulmaCarousel.attach('#comparison-carousel-horizontal', {
+                slidesToScroll: 2,
+                slidesToShow: 2,
+                loop: true,
+                autoplay: false,
+            });
+
+            $(".twentytwenty-container-bottom").twentytwenty({
+                before_label: 'DiffusionRenderer',
+                after_label: 'Ours',
+                default_offset_pct: 0.84,
+                no_overlay: false,
+                // move_slider_on_hover: true,
+            });
+
+        });
+    </script>
+
+
+    <footer class="footer">
+        <div class="container">
+            <!-- <div class="content has-text-centered">
+            <a class="icon-link" href="https://arxiv.org/abs/2501.12375">
+                <i class="fas fa-file-pdf"></i>
+            </a>
+            <a class="icon-link" href="https://github.com/DepthAnything/Video-Depth-Anything" class="external-link"
+                disabled>
+                <i class="fab fa-github"></i>
+            </a>
+        </div> -->
+            <div class="columns is-centered">
+                <div class="content">
+                    <p>
+                        The template is borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>
+                        and <a href="https://github.com/depthcrafter/depthcrafter.github.io">DepthCrafter</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
